@@ -22,7 +22,7 @@ full-stack application with the following requirements:
   - Easily extendable to include OAuth from different providers and Passkeys.
 - Simple Authorization model.
   - Modeled using a two tier system using a global model section and multi-tenant section that separate global application
-  scope from ledger-specific documentation, each ledger works as a tenant.
+  scope from ledger-specific scope, each ledger works as a tenant.
   - Simple role-based level of access owner/admin, editor and viewer.
   - And global roles to manage the global configurations of the platform.
 - Data Sandboxing modeled using [ActiveRecord::Tenanted](https://github.com/basecamp/activerecord-tenanted).
