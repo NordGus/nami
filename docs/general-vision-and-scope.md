@@ -7,7 +7,7 @@ not only a personal finances control platform, but also as an experiment on how 
 full-stack application with the following requirements:
 
 - Self-hosted with minimal dependencies.
-  - Mostly the entire Ruby-on-Rails Framework, minimal to no additional Ruby dependencies.
+  - Mostly the entire Ruby on Rails Framework, minimal to no additional Ruby dependencies.
   - Implemented using the new Solid backend for Cache, ActionCable and ActionJob.
   - Minimal to zero system dependencies, aside from the ones required by Ruby on Rails.
   - Minimal to zero JavaScript dependencies, bundlers or preprocessors, aside from the ones required and provided by
@@ -15,7 +15,8 @@ full-stack application with the following requirements:
   - Modern JavaScript and CSS standards that are supported by Chromium-based browsers.
   - Easy to deploy using Kamal and Containers.
 - Flexible Authentication model.
-  - Implementing first a password-based authentication model
+  - Implementing first a magic-link authentication model
+  - Adding a password setup to work as the user's sudo password.
   - Easily extendable to include OAuth from different providers and Passkeys.
 - Simple Authorization model.
   - Modeled using a two tier system using a global model section and multi-tenant section that separate global application
@@ -54,7 +55,7 @@ full-stack application with the following requirements:
   - Sessions are stored on the database.
   - There will be no more than 10 users at maximum.
     - So SQLite with Rails' defaults are enough.
-  - DRGN is more like a Network-accessible platform that behaves like a desktop single computer application. 
+  - Nami is more like a Network-accessible platform that behaves like a desktop single computer application. 
   - No Build JavaScript is needed to simplify deployment and stability.
     - So the new Propshaft is enough.
   - Background Jobs are heavily used, so concurrent programming is a given. Some of their uses:
@@ -65,6 +66,15 @@ full-stack application with the following requirements:
   - There will be heavy use of WebSockets (ActionCable) for realtime interactivity/reactivity.
     - Notifications.
     - UI refresh.
+  - Email notifications will be implemented using the application administrator's own Gmail.
+    - This makes the email notifications central for notifications, summaries, etc.
+    - This opens the use of the user's email as an avenue for agent integration, while leaving the door open for an MCP
+    or a CLI.
+    - There's needs to be some kind of manual, shipped alongside the application, and/or automated script, via rake,
+    and/or a settings view to make this easier to set up.
+      - In case we go for the settings view route, a rake magic-link tasks needs to be setup so the administrator can sign
+      in as themselves if the configuration is missing.
+        - This makes a password login required to work as a kind of sudo password for this action to take place.
 
 > [!note]
 > This repository is also going to work as a test bed for making my own skills and customizing my harness setup, so I'm
