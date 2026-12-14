@@ -52,3 +52,6 @@
 
 # Ignore RubyMine-related files
 /.idea
+
+# Ignore my .agent configurations
+/.agents
