@@ -65,3 +65,7 @@ full-stack application with the following requirements:
   - There will be heavy use of WebSockets (ActionCable) for realtime interactivity/reactivity.
     - Notifications.
     - UI refresh.
+
+> [!note]
+> This repository is also going to work as a test bed for making my own skills and customizing my harness setup, so I'm
+> not adding `.agents` directory into my .gitignore because of these.
