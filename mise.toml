@@ -1,3 +1,4 @@
 [tools]
+node = "lts"
 ruby = "4"
 sqlite = "3.53.4"
