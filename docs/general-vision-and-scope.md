@@ -6,6 +6,8 @@ Nami, named after the Straw Hat Pirates navigator and resident money lover chara
 not only a personal finances control platform, but also as an experiment on how to structure a modern Ruby on Rails
 full-stack application with the following requirements:
 
+## Requirements
+
 - Self-hosted with minimal dependencies.
   - Mostly the entire Ruby on Rails Framework, minimal to no additional Ruby dependencies.
   - Implemented using the new Solid backend for Cache, ActionCable and ActionJob.
@@ -16,7 +18,7 @@ full-stack application with the following requirements:
   - Easy to deploy using Kamal and Containers.
 - Flexible Authentication model.
   - Implementing first a magic-link authentication model
-  - Adding a password setup to work as the user's sudo password.
+  - Adding a password to work as the user's sudo password.
   - Easily extendable to include OAuth from different providers and Passkeys.
 - Simple Authorization model.
   - Modeled using a two tier system using a global model section and multi-tenant section that separate global application
