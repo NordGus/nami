@@ -1,7 +1,7 @@
 # Nami
 
 `Nami` is a self-hosted personal finances and small business accounting tool to help you take control of your or your
-business' finances. Powered by the latest Ruby-on-Rails technologies and SQLite.
+business' finances. Powered by the latest Ruby on Rails technologies and SQLite.
 - Have multiple ledgers to separate your concerns from personal, professional or multiple small businesses.
 - Invite other people to embark in your quest for financial responsibility.
 - Control who has access to which ledger in a simple and intuitive permission system.

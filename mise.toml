@@ -1,3 +1,4 @@
 [tools]
-ruby = "4.0.9"
-sqlite = "3.53.4"
+node = "lts"
+ruby = "4"
+sqlite = "3"
