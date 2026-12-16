@@ -26,6 +26,12 @@ _Avoid_: Bot, Agent, Service account
 The human **Character** (**Adventurer** or **Dungeon Master**) who owns a **Familiar**.
 _Avoid_: Owner, Summoner
 
+### Padlocks
+
 **Padlock**:
 A credential, onboarding, or authentication mechanism associated with a **Character** (such as a username, magic link, password, or invitation).
 _Avoid_: Auth method, Credential
+
+**Password**:
+A secret **Padlock** held by a human **Character** strictly for confirming high-risk actions and server-side **Dungeon Master** recovery, never for routine sign-in.
+_Avoid_: Login password, Sudo password
