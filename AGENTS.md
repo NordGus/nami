@@ -11,3 +11,11 @@ Uses the five default canonical triage labels (`needs-triage`, `needs-info`, `re
 ### Domain docs
 
 Single-context layout (`GLOSSARY.md` and `docs/adr/` at the repo root, created lazily). See `docs/agents/domain.md`.
+
+### Vision and constraints
+
+Architecture, dependency, deployment, or scope decisions: see `docs/general-vision-and-scope.md`.
+
+### Verification
+
+Run `bin/ci` before completing work (covers setup, RuboCop, Brakeman, bundler-audit, importmap audit, tests, and seeds).
