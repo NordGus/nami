@@ -39,7 +39,6 @@
     <orderEntry type="library" scope="PROVIDED" name="activejob (v8.1.4.1, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="activemodel (v8.1.4.1, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="activerecord (v8.1.4.1, mise: 4.0.10) [gem]" level="project" />
-    <orderEntry type="library" scope="PROVIDED" name="activerecord-tenanted (v0.9.0, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="activestorage (v8.1.4.1, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="activesupport (v8.1.4.1, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="ast (v2.4.3, mise: 4.0.10) [gem]" level="project" />
