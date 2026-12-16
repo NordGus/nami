@@ -1,0 +1,13 @@
+class Character::DungeonMaster < Character
+  has_many :familiars, class_name: "Character::Familiar", foreign_key: :master_id, dependent: :destroy
+
+  validates :master_id, presence: false
+  validates :type, inclusion: %w[Character::DungeonMaster]
+  validate :there_can_be_only_one_master
+
+  private
+
+  def there_can_be_only_one_master
+    errors.add(:type, :uniqueness) if master.any?
+  end
+end

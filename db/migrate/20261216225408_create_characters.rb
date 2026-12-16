@@ -8,5 +8,7 @@ class CreateCharacters < ActiveRecord::Migration[8.1]
 
       t.timestamps
     end
+
+    add_index :characters, :type, unique: true, where: "type = 'Character::DungeonMaster'", name: :characters_dungeon_master_uniqueness
   end
 end
