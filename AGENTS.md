@@ -16,6 +16,14 @@ Single-context layout (`GLOSSARY.md` and `docs/adr/` at the repo root, created l
 
 Architecture, dependency, deployment, or scope decisions: see `docs/general-vision-and-scope.md`.
 
+### Rails conventions
+
+Before creating or modifying Rails code, load and follow the relevant `superpowers-rails` convention skills (`rails-migration-conventions`, `rails-model-conventions`, `rails-controller-conventions`, `rails-view-conventions`, `rails-job-conventions`, `rails-stimulus-conventions`, `rails-policy-conventions`, `rails-testing-conventions`).
+
+### Tools
+
+Remember that you're inside a rails application, remember to use rails `bin/rails`.
+
 ### Verification
 
 Run `bin/ci` before completing work (covers setup, RuboCop, Brakeman, bundler-audit, importmap audit, tests, and seeds).
