@@ -21,11 +21,10 @@ full-stack application with the following requirements:
   - Adding a password to work as the user's sudo password.
   - Easily extendable to include OAuth from different providers and Passkeys.
 - Simple Authorization model.
-  - Modeled using a two tier system using a global model section and multi-tenant section that separate global application
-  scope from ledger-specific scope, each ledger works as a tenant.
+  - Modeled using a two-tier scope in a single shared database, separating global application scope from ledger-specific
+  scope (where ledger data is scoped by ledger ownership/membership by table row rather than separate tenant databases).
   - Simple role-based level of access owner/admin, editor and viewer.
   - And global roles to manage the global configurations of the platform.
-- Data Sandboxing modeled using [ActiveRecord::Tenanted](https://github.com/basecamp/activerecord-tenanted).
 - A weighted directed graph data-structure-based model to define and store user's transaction ledgers (the `Ledger Graph`).
   - Build using to simple concept Account nodes and Transaction edges Ledgers.
   - Simple and reliable to build interesting features over it.
@@ -63,7 +62,6 @@ full-stack application with the following requirements:
   - Background Jobs are heavily used, so concurrent programming is a given. Some of their uses:
     - For heavy database calculations.
     - Communications between subsystems, like event handlers.
-    - Communications between data sandboxes.
     - Session expiration.
   - There will be heavy use of WebSockets (ActionCable) for realtime interactivity/reactivity.
     - Notifications.
