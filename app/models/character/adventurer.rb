@@ -1,0 +1,6 @@
+class Character::Adventurer < Character
+  has_many :familiars, class_name: "Character::Familiar", foreign_key: :master_id, dependent: :destroy
+
+  validates :master_id, presence: false
+  validates :type, inclusion: %w[Character::Adventurer]
+end
