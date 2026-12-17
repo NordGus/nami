@@ -10,5 +10,31 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 0) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_001301) do
+  create_table "characters", force: :cascade do |t|
+    t.string "type", null: false
+    t.string "name", null: false
+    t.datetime "deleted_at"
+    t.integer "master_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["deleted_at"], name: "index_characters_on_deleted_at"
+    t.index ["master_id"], name: "index_characters_on_master_id"
+    t.index ["type"], name: "characters_dungeon_master_uniqueness", unique: true, where: "type = 'Character::DungeonMaster'"
+    t.index ["type"], name: "index_characters_on_type"
+  end
+
+  create_table "padlock_usernames", force: :cascade do |t|
+    t.text "key", null: false
+    t.datetime "last_used_at"
+    t.integer "holder_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["holder_id"], name: "index_padlock_usernames_on_holder_id"
+    t.index ["holder_id"], name: "padlock_usernames_holder_uniqueness_index", unique: true
+    t.index ["key"], name: "padlock_usernames_key_index", unique: true
+  end
+
+  add_foreign_key "characters", "characters", column: "master_id"
+  add_foreign_key "padlock_usernames", "characters", column: "holder_id"
 end
