@@ -1,4 +1,6 @@
 class Character < ApplicationRecord
+  has_many :sessions, class_name: "Session", foreign_key: :character_id, dependent: :destroy
+
   # The master of the Familiar, used to connect AI Agents or external applications
   belongs_to :master, class_name: "Character", foreign_key: :master_id, optional: true
   has_many :familiars, class_name: "Character", foreign_key: :master_id, dependent: :destroy
@@ -7,10 +9,14 @@ class Character < ApplicationRecord
   validates :type, presence: true
   validate :prevent_cyclic_master_owner_relationship
 
-  scope :humans, -> { where(master_id: nil) }
-  scope :familiars, -> { where.not(master_id: nil) }
+  scope :humans, -> { where(type: %w[Character::Adventurer Character::DungeonMaster]) }
+  scope :familiars, -> { where(type: %w[Character::Familiar]) }
   scope :active, -> { where(deleted_at: nil) }
   scope :deleted, -> { where.not(deleted_at: nil) }
+
+  def human?
+    false
+  end
 
   private
 

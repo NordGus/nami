@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_17_001301) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_225512) do
   create_table "characters", force: :cascade do |t|
     t.string "type", null: false
     t.string "name", null: false
@@ -35,6 +35,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_001301) do
     t.index ["key"], name: "padlock_usernames_key_index", unique: true
   end
 
+  create_table "sessions", force: :cascade do |t|
+    t.integer "character_id", null: false
+    t.string "ip_address"
+    t.string "user_agent"
+    t.datetime "last_accessed_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["character_id"], name: "index_sessions_on_character_id"
+    t.index ["last_accessed_at"], name: "sessions_last_accessed_at_index"
+  end
+
   add_foreign_key "characters", "characters", column: "master_id"
   add_foreign_key "padlock_usernames", "characters", column: "holder_id"
+  add_foreign_key "sessions", "characters"
 end

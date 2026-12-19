@@ -5,4 +5,8 @@ class Character::Adventurer < Character
 
   validates :master_id, presence: false
   validates :type, inclusion: %w[Character::Adventurer]
+
+  def human?
+    true
+  end
 end

@@ -7,6 +7,10 @@ class Character::DungeonMaster < Character
   validates :type, inclusion: %w[Character::DungeonMaster]
   validate :there_can_be_only_one_master
 
+  def human?
+    true
+  end
+
   private
 
   def there_can_be_only_one_master
