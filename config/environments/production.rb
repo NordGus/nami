@@ -24,6 +24,11 @@ Rails.application.configure do
   # Store uploaded files on the local file system (see config/storage.yml for options).
   config.active_storage.service = :local
 
+  # Production setup reminder: Authentication omits `secure:` on session cookies per Rails defaults
+  # and relies on `config.force_ssl = true` (`ActionDispatch::SSL`) to mark cookies `Secure` and send HSTS.
+  # Uncomment `assume_ssl` + `force_ssl` when deploying behind an SSL-terminating proxy (e.g., Kamal proxy),
+  # or `force_ssl` + `ssl_options` if Rails itself handles HTTP-to-HTTPS redirects.
+
   # Assume all access to the app is happening through a SSL-terminating reverse proxy.
   # config.assume_ssl = true
 

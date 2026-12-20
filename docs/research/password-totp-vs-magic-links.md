@@ -1,8 +1,8 @@
 # Research: Password + TOTP vs. Passwordless Magic Links for Nami v1
 
 **Date:** 2026-12-19
-**Status:** Decision Support (Pre-ADR Amendment)
-**Scope:** Evaluating replacing Nami's planned passwordless `Padlock::MagicLink` + sudo-only `Padlock::Password` design ([ADR-0002](../adr/0002-padlock-passwordless-auth-and-sudo-password.md)) with **Password + Authenticator App OTP (TOTP)** for v1, inspired by [Pi-hole v6](https://pi-hole.net/).
+**Status:** Decided — adopted in [ADR-0004](../adr/0004-padlock-password-and-totp-authentication.md) (superseding the deleted `ADR-0002`)
+**Scope:** Evaluating replacing Nami's previously planned passwordless `Padlock::MagicLink` + sudo-only `Padlock::Password` design (`ADR-0002`, now superseded by [ADR-0004](../adr/0004-padlock-password-and-totp-authentication.md)) with **Password + Authenticator App OTP (TOTP)** for v1, inspired by [Pi-hole v6](https://pi-hole.net/).
 
 ---
 
@@ -164,7 +164,7 @@ Dropping `Padlock::MagicLink` removes four serious classes of risk that are disp
 
 Nami is currently at an ideal inflection point—only `characters`, `padlock_usernames`, and `sessions` exist in [`db/schema.rb`](../../db/schema.rb). None of `Padlock::Password`, `Padlock::MagicLink`, `Padlock::Invitation`, or `Padlock::Token` have migrations or models yet. Making this change now requires **zero data migrations or throwaway code**, only updating:
 
-- **[`docs/adr/0002-padlock-passwordless-auth-and-sudo-password.md`](../adr/0002-padlock-passwordless-auth-and-sudo-password.md)** (amend or supersede with `ADR-0004`): Replace `Padlock::MagicLink` with `Padlock::Totp` and `Padlock::RecoveryCode`; update `Padlock::Password`'s role from sudo-only to primary login factor + sudo factor; drop the no-SMTP magic-link rake workaround in favor of `DungeonMaster` password/TOTP recovery rake tasks.
+- **`docs/adr/0002-padlock-passwordless-auth-and-sudo-password.md`** (superseded by [ADR-0004](../adr/0004-padlock-password-and-totp-authentication.md)): Replace `Padlock::MagicLink` with `Padlock::Totp` and `Padlock::RecoveryCode`; update `Padlock::Password`'s role from sudo-only to primary login factor + sudo factor; drop the no-SMTP magic-link rake workaround in favor of `DungeonMaster` password/TOTP recovery rake tasks.
 - **[`GLOSSARY.md`](../../GLOSSARY.md)**: Update the **Password** definition (currently *"strictly for confirming high-risk actions and server-side Dungeon Master recovery, never for routine sign-in"*) and add **Authenticator** / **TOTP** and **Recovery Code** under **Padlocks** if desired.
 - **[`docs/general-vision-and-scope.md`](../general-vision-and-scope.md)**: Update the Authentication bullets and remove the note requiring a rake magic-link task when Gmail SMTP is unconfigured.
 - **Note on foreign key naming:** [`app/models/padlock/username.rb`](../../app/models/padlock/username.rb) uses `holder_id` (not `character_id` as written in `ADR-0002`); new `Padlock::Password`, `Padlock::Totp`, and `Padlock::RecoveryCode` models should follow `holder_id` consistently.
@@ -302,7 +302,7 @@ If you proceed, treat the following **10-point hardening checklist** as non-nego
 ### Nami Repository Grounding
 - [`docs/general-vision-and-scope.md`](../general-vision-and-scope.md)
 - [`docs/adr/0001-character-sti-identity-hierarchy.md`](../adr/0001-character-sti-identity-hierarchy.md)
-- [`docs/adr/0002-padlock-passwordless-auth-and-sudo-password.md`](../adr/0002-padlock-passwordless-auth-and-sudo-password.md)
+- [`docs/adr/0004-padlock-password-and-totp-authentication.md`](../adr/0004-padlock-password-and-totp-authentication.md) (supersedes deleted `ADR-0002`)
 - [`GLOSSARY.md`](../../GLOSSARY.md)
 - [`Gemfile`](../../Gemfile) & [`db/schema.rb`](../../db/schema.rb)
 - [`app/models/padlock/username.rb`](../../app/models/padlock/username.rb) & [`app/controllers/sessions_controller.rb`](../../app/controllers/sessions_controller.rb)

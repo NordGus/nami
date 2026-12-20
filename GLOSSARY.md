@@ -29,9 +29,13 @@ _Avoid_: Owner, Summoner
 ### Padlocks
 
 **Padlock**:
-A credential, onboarding, or authentication mechanism associated with a **Character** (such as a username, magic link, password, or invitation).
+A credential, onboarding, recovery, or authentication mechanism associated with a **Character** (such as a username, password, TOTP authenticator, recovery code, invitation, or token).
 _Avoid_: Auth method, Credential
 
 **Password**:
-A secret **Padlock** held by a human **Character** strictly for confirming high-risk actions and server-side **Dungeon Master** recovery, never for routine sign-in.
+A secret **Padlock** held by a human **Character** for routine sign-in alongside an authenticator app code and for confirming high-risk actions.
 _Avoid_: Login password, Sudo password
+
+**Recovery Code**:
+A single-use backup **Padlock** held by a human **Character** to regain access when their authenticator app is unavailable.
+_Avoid_: Backup code
