@@ -3,7 +3,7 @@ class Padlock::Username < ApplicationRecord
 
   encrypts :key, deterministic: true, downcase: true
 
-  belongs_to :holder, class_name: "Character", foreign_key: :holder_id, dependent: :destroy
+  belongs_to :holder, class_name: "Character", foreign_key: :holder_id
 
   validates :key, presence: true, uniqueness: true
   validate :only_humans_have_usernames
