@@ -18,6 +18,10 @@ class Character < ApplicationRecord
     false
   end
 
+  def self.authenticate(_username, _password, _totp)
+    fail NotImplementedError
+  end
+
   private
 
   def prevent_cyclic_master_owner_relationship
