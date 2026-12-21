@@ -6,6 +6,10 @@ class Character::DungeonMaster < Character
   has_one :password, -> { active }, class_name: "Padlock::Password", foreign_key: :holder_id, dependent: :destroy
   has_many :previous_passwords, -> { inactive }, class_name: "Padlock::Password", foreign_key: :holder_id, dependent: :destroy
 
+  # led_ledgers identifies the ledgers that should be deleted when the character is deleted, because they own it. This
+  # is a requirement for database higiene.
+  has_many :led_ledgers, class_name: "Ledger", foreign_key: :leader_id, dependent: :destroy
+
   validates :master_id, presence: false
   validates :type, inclusion: %w[Character::DungeonMaster]
   validate :there_can_be_only_one_master

@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  leader: one
+  deleted_at: 2026-12-22 00:26:19
+
+two:
+  name: MyString
+  leader: two
+  deleted_at: 2026-12-22 00:26:19

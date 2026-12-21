@@ -1,0 +1,21 @@
+class Ledger < ApplicationRecord
+  belongs_to :leader, class_name: "Character", foreign_key: :leader_id
+
+  has_rich_text :description
+
+  validates :name, presence: true, uniqueness: { scope: :leader_id }
+  validates :leader_id, presence: true
+  validate :can_only_be_lead_by_humans
+
+  scope :active, -> { where(deleted_at: nil) }
+  scope :inactive, -> { where.not(deleted_at: nil) }
+
+  private
+
+  def can_only_be_lead_by_humans
+    return unless leader_id.present?
+    return if leader.human?
+
+    errors.add(:leader, :non_human)
+  end
+end
