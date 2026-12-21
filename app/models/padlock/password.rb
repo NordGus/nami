@@ -12,7 +12,7 @@ class Padlock::Password < ApplicationRecord
   has_one :previous_password, class_name: "Padlock::Password", foreign_key: :replaced_by_id
 
   validates :holder_id, presence: true
-  validates :replaced_by_id, presence: true, uniqueness: true, if: :replaced_by_id
+  validates :replaced_by_id, uniqueness: { allow_nil: true }
   validate :only_humans_have_passwords
   # TODO: add uniqueness validation in character history
 
@@ -21,9 +21,8 @@ class Padlock::Password < ApplicationRecord
   # A Padlock::Password is considered expired if it is also active, inactive Padlock::Password are not considered expired
   # because they've already replaced.
   scope :expired, -> { active.where(expires_at: ..Time.current) }
-  scope :next_to_expire, -> { active.where(expired_at: ..SHELF_LIFE_WARNING.from_now) }
+  scope :next_to_expire, -> { active.where(expires_at: ..SHELF_LIFE_WARNING.from_now) }
 
-  after_initialize :set_last_usage
   before_validation :set_expiration_time, on: :create
 
   def used!
@@ -38,11 +37,29 @@ class Padlock::Password < ApplicationRecord
     expires_at <= SHELF_LIFE_WARNING.from_now
   end
 
-  private
+  # @return [Padlock::Password]
+  def replace_with(key, key_confirmation)
+    replacement_password = Padlock::Password.new(
+      key:,
+      key_confirmation:,
+      holder_id:,
+      last_used_at: Time.current,
+      expires_at: SHELF_LIFE.from_now
+    )
 
-  def set_last_usage
-    self.last_used_at = Time.current
+    transaction do
+      replacement_password.save!
+
+      update!(
+        replaced_by: replacement_password,
+        replaced_at: Time.current
+      )
+    end
+
+    replacement_password
   end
+
+  private
 
   def set_expiration_time
     self.expires_at = SHELF_LIFE.from_now
