@@ -1,15 +1,15 @@
 module ApplicationCable
   class Connection < ActionCable::Connection::Base
-    identified_by :current_user
+    identified_by :current_character
 
     def connect
-      set_current_user || reject_unauthorized_connection
+      set_current_character || reject_unauthorized_connection
     end
 
     private
-      def set_current_user
-        if session = Session.find_by(id: cookies.signed[:session_id])
-          self.current_user = session.user
+      def set_current_character
+        if (session = Session.find_by(id: cookies.signed[:session_id]))
+          self.current_character = session.character
         end
       end
   end
