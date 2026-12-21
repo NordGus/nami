@@ -18,8 +18,20 @@ class Character < ApplicationRecord
     false
   end
 
-  def self.authenticate(_username, _password, _totp)
-    fail NotImplementedError
+  def deleted?
+    deleted_at.present?
+  end
+
+  def self.authenticate(username, password)
+    human = Padlock::Password.active.authenticate_by(key: password, username: { key: username })&.holder
+
+    # I know this is weird but is the easiest way to prevent a possible race condition where the human character has been
+    # deleted but the cleanup job has not run yet. I know I'm paranoid as fuck!
+    human = nil if human.present? && human.deleted?
+
+    Human::OnAuthenticatedJob.perform_later(human, Time.current)
+
+    human
   end
 
   private

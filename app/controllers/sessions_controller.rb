@@ -6,7 +6,7 @@ class SessionsController < ApplicationController
   end
 
   def create
-    if (character = Character.authenticate(*session_params.values_at(:username, :password, :totp)))
+    if (character = Character.authenticate(*session_params.values_at(:username, :password)))
       start_new_session_for character
       redirect_to after_authentication_url
     else

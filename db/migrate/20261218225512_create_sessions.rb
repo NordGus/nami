@@ -5,6 +5,7 @@ class CreateSessions < ActiveRecord::Migration[8.1]
       t.string :ip_address
       t.string :user_agent
       t.datetime :last_accessed_at, null: false, default: -> { 'CURRENT_TIMESTAMP' }
+      t.datetime :expires_at, null: false, default: -> { 'CURRENT_TIMESTAMP' }
 
       t.timestamps
     end
