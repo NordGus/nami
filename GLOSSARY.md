@@ -39,3 +39,13 @@ _Avoid_: Login password, Sudo password
 **Recovery Code**:
 A single-use backup **Padlock** held by a human **Character** to regain access when their authenticator app is unavailable.
 _Avoid_: Backup code
+
+### Ledgers
+
+**Ledger**:
+A self-contained financial book and workspace for personal finances or a small business, led by a **Leader**.
+_Avoid_: Workspace, Book
+
+**Leader**:
+The human **Character** (**Adventurer** or **Dungeon Master**) who owns and leads a **Ledger**.
+_Avoid_: Owner, Ledger admin
