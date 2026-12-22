@@ -1,70 +1,58 @@
 class LedgersController < ApplicationController
-  before_action :set_ledger, only: %i[ show edit update destroy ]
+  before_action :set_ledger, only: %i[ edit update destroy select ]
 
-  # GET /ledgers or /ledgers.json
   def index
-    @ledgers = Ledger.all
+    @ledgers = Current.character.led_ledgers.active.order(:name)
+
+    respond_to do |format|
+      format.html
+      format.turbo_stream
+    end
   end
 
-  # GET /ledgers/1 or /ledgers/1.json
-  def show
-  end
-
-  # GET /ledgers/new
   def new
-    @ledger = Ledger.new
+    @ledger = Current.character.led_ledgers.build
   end
 
-  # GET /ledgers/1/edit
   def edit
   end
 
-  # POST /ledgers or /ledgers.json
   def create
-    @ledger = Ledger.new(ledger_params)
+    @ledger = Current.character.led_ledgers.build(ledger_params)
 
-    respond_to do |format|
-      if @ledger.save
-        format.html { redirect_to @ledger, notice: "Ledger was successfully created." }
-        format.json { render :show, status: :created, location: @ledger }
-      else
-        format.html { render :new, status: :unprocessable_content }
-        format.json { render json: @ledger.errors, status: :unprocessable_content }
-      end
+    if @ledger.save
+      Current.session.update!(ledger: @ledger)
+      redirect_to ledger_dashboard_path(@ledger), notice: "Ledger was successfully created."
+    else
+      render :new, status: :unprocessable_content
     end
   end
 
-  # PATCH/PUT /ledgers/1 or /ledgers/1.json
   def update
-    respond_to do |format|
-      if @ledger.update(ledger_params)
-        format.html { redirect_to @ledger, notice: "Ledger was successfully updated.", status: :see_other }
-        format.json { render :show, status: :ok, location: @ledger }
-      else
-        format.html { render :edit, status: :unprocessable_content }
-        format.json { render json: @ledger.errors, status: :unprocessable_content }
-      end
+    if @ledger.update(ledger_params)
+      redirect_target = Current.ledger == @ledger ? ledger_dashboard_path(@ledger) : ledgers_path
+      redirect_to redirect_target, notice: "Ledger was successfully updated.", status: :see_other
+    else
+      render :edit, status: :unprocessable_content
     end
   end
 
-  # DELETE /ledgers/1 or /ledgers/1.json
-  def destroy
-    @ledger.destroy!
+  def select
+    Current.session.update!(ledger: @ledger)
+    redirect_to ledger_dashboard_path(@ledger), status: :see_other
+  end
 
-    respond_to do |format|
-      format.html { redirect_to ledgers_path, notice: "Ledger was successfully destroyed.", status: :see_other }
-      format.json { head :no_content }
-    end
+  def destroy
+    @ledger.soft_delete!
+    redirect_to ledgers_path, notice: "Ledger was successfully deleted.", status: :see_other
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
     def set_ledger
-      @ledger = Ledger.find(params.expect(:id))
+      @ledger = Current.character.led_ledgers.active.find(params.expect(:id))
     end
 
-    # Only allow a list of trusted parameters through.
     def ledger_params
-      params.fetch(:ledger, {})
+      params.expect(ledger: [ :name, :description ])
     end
 end

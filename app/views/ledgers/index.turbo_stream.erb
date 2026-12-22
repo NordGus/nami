@@ -1,0 +1,9 @@
+<%= turbo_stream.replace "ledger_switcher_list" do %>
+  <div id="ledger_switcher_list">
+    <% @ledgers.each do |ledger| %>
+      <%= button_to ledger.name, select_ledger_path(ledger), method: :post %>
+    <% end %>
+    <%= link_to "All ledgers", ledgers_path %>
+    <%= link_to "New ledger", new_ledger_path %>
+  </div>
+<% end %>

@@ -1,0 +1,8 @@
+<% content_for :title, @ledger.name %>
+
+<div>
+  <h1><%= @ledger.name %></h1>
+  <% if @ledger.description.present? %>
+    <div><%= @ledger.description %></div>
+  <% end %>
+</div>

@@ -50,4 +50,9 @@ Rails.application.configure do
 
   # Raise error when a before_action's only/except options reference missing actions.
   config.action_controller.raise_on_missing_callback_actions = true
+
+  # Provide deterministic Active Record Encryption keys for test environments without master.key.
+  config.active_record.encryption.primary_key = "test-primary-key-for-active-record-encryption"
+  config.active_record.encryption.deterministic_key = "test-deterministic-key-for-active-record-encryption"
+  config.active_record.encryption.key_derivation_salt = "test-key-derivation-salt-for-active-record-encryption"
 end
