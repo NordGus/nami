@@ -1,10 +1,13 @@
 class Session < ApplicationRecord
-  SHELF_LIFE = 15.days.freeze
+  SHELF_LIFE = 14.days.freeze
 
   has_secure_token :token, length: 64
 
   # IMPORTANT: Only humans are allowed to have Sessions, Familiar need to send their credentials on each request.
   belongs_to :character, -> { humans }, class_name: "Character", foreign_key: :character_id
+
+  # This is for Web UI ease of maintenance
+  belongs_to :ledger, -> { active }, class_name: "Ledger", foreign_key: :ledger_id
 
   validates :character_id, presence: true
   validates :expires_at, presence: true, comparison: { greater_than: Time.current }

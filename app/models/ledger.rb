@@ -1,6 +1,8 @@
 class Ledger < ApplicationRecord
   belongs_to :leader, class_name: "Character", foreign_key: :leader_id
 
+  has_many :sessions, dependent: :nullify
+
   has_rich_text :description
 
   validates :name, presence: true, uniqueness: { scope: :leader_id }

@@ -8,7 +8,7 @@ module ApplicationCable
 
     private
       def set_current_character
-        if (session = Session.find_by(id: cookies.signed[:session_id]))
+        if (session = Session.find_by(token: cookies.signed[:session_id]))
           self.current_character = session.character
         end
       end

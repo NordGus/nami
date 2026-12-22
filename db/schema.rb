@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_21_215232) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_005931) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -62,6 +62,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_215232) do
     t.index ["type"], name: "index_characters_on_type"
   end
 
+  create_table "ledgers", force: :cascade do |t|
+    t.string "name", null: false
+    t.integer "leader_id", null: false
+    t.datetime "deleted_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["deleted_at"], name: "ledgers_deleted_at_index"
+    t.index ["leader_id"], name: "index_ledgers_on_leader_id"
+    t.index ["name", "leader_id"], name: "ledgers_name_uniqueness_constraint", unique: true
+  end
+
   create_table "padlock_passwords", force: :cascade do |t|
     t.integer "holder_id", null: false
     t.integer "replaced_by_id"
@@ -97,15 +108,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_215232) do
     t.datetime "expires_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "ledger_id"
     t.index ["character_id"], name: "index_sessions_on_character_id"
     t.index ["last_accessed_at"], name: "sessions_last_accessed_at_index"
+    t.index ["ledger_id"], name: "index_sessions_on_ledger_id"
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "characters", "characters", column: "master_id"
+  add_foreign_key "ledgers", "characters", column: "leader_id"
   add_foreign_key "padlock_passwords", "characters", column: "holder_id"
   add_foreign_key "padlock_passwords", "padlock_passwords", column: "replaced_by_id"
   add_foreign_key "padlock_usernames", "characters", column: "holder_id"
   add_foreign_key "sessions", "characters"
+  add_foreign_key "sessions", "ledgers"
 end
