@@ -7,9 +7,13 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     @adventurer.create_username!(key: "adventurer", last_used_at: Time.current)
   end
 
-  test "new" do
+  test "new renders authentication layout" do
     get new_session_path
+
     assert_response :success
+    assert_select "[data-layout='authentication']"
+    assert_select "form[action='#{session_path}']"
+    assert_select "a[href='#{new_password_path}']"
   end
 
   test "create with valid credentials lands on root which redirects to ledgers" do

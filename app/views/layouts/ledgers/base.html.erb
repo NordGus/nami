@@ -1,22 +1,120 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <title><%= content_for(:title) || "#{Current.ledger.name} — Nami" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Nami">
+    <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
 
     <%= stylesheet_link_tag "lexxy", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <main>
-      <%= yield %>
-    </main>
+  <body class="min-h-screen bg-background text-foreground antialiased" data-layout="ledger-shell">
+    <div class="flex min-h-screen" data-controller="sidebar">
+      <div
+        class="fixed inset-0 z-30 hidden bg-foreground/20 backdrop-blur-xs lg:hidden"
+        data-sidebar-target="backdrop"
+        data-action="click->sidebar#handleClose"
+      ></div>
+
+      <aside
+        class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col border-r border-border bg-card text-card-foreground transition-transform duration-200 ease-out lg:static lg:translate-x-0"
+        data-sidebar-target="drawer"
+        aria-label="Sidebar"
+      >
+        <div class="border-b border-border p-3">
+          <div class="flex items-center justify-between gap-2">
+            <details
+              class="relative w-full"
+              data-controller="ledger-switcher"
+              data-ledger-switcher-url-value="<%= ledgers_path(format: :turbo_stream) %>"
+              data-action="toggle->ledger-switcher#handleToggle"
+            >
+              <summary class="flex w-full list-none items-center justify-between gap-2 rounded-md px-2.5 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer">
+                <span class="truncate"><%= Current.ledger.name %></span>
+                <svg class="h-4 w-4 shrink-0 text-muted-foreground" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                </svg>
+              </summary>
+
+              <div class="absolute left-0 right-0 z-50 mt-1.5 rounded-lg border border-border bg-popover text-popover-foreground shadow-md">
+                <div id="ledger_switcher_list" class="p-3 text-sm text-muted-foreground">
+                  Loading ledgers&hellip;
+                </div>
+              </div>
+            </details>
+
+            <button
+              type="button"
+              class="rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring lg:hidden"
+              data-action="click->sidebar#handleClose"
+              aria-label="Close navigation"
+            >
+              <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <nav aria-label="Ledger navigation" class="flex-1 space-y-1 overflow-y-auto px-3 py-4">
+          <%= link_to "Dashboard",
+            ledger_dashboard_path(Current.ledger),
+            class: [
+              "flex items-center rounded-md px-2.5 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring",
+              current_page?(ledger_dashboard_path(Current.ledger)) ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+            ] %>
+
+          <%= link_to "Ledger settings",
+            edit_ledger_path(Current.ledger),
+            class: "flex items-center rounded-md px-2.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring" %>
+        </nav>
+
+        <div class="border-t border-border p-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="truncate text-sm font-medium text-foreground"><%= Current.character.name %></span>
+            <%= button_to "Sign out",
+              session_path,
+              method: :delete,
+              class: "shrink-0 rounded-md border border-border bg-background px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer" %>
+          </div>
+        </div>
+      </aside>
+
+      <div class="flex min-w-0 flex-1 flex-col">
+        <header class="flex h-14 items-center gap-3 border-b border-border bg-card px-4 lg:hidden">
+          <button
+            type="button"
+            class="rounded-md p-2 text-muted-foreground hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+            data-action="click->sidebar#handleOpen"
+            aria-label="Open navigation"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M2 4.75A.75.75 0 0 1 2.75 4h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 4.75ZM2 10a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 10Zm0 5.25a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
+            </svg>
+          </button>
+          <span class="truncate text-sm font-semibold text-foreground"><%= Current.ledger.name %></span>
+        </header>
+
+        <main class="flex-1 px-4 py-6 sm:px-6 lg:px-8">
+          <div class="mx-auto max-w-5xl space-y-6">
+            <%= render "shared/flash" %>
+            <%= yield %>
+          </div>
+        </main>
+      </div>
+    </div>
   </body>
 </html>

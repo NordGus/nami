@@ -1,3 +1,12 @@
-<div id="<%= dom_id ledger %>" class="w-full sm:w-auto my-5 space-y-5">
-  <p><%= ledger.name %></p>
+<div id="<%= dom_id ledger %>" class="min-w-0 space-y-1">
+  <div class="flex items-center gap-2">
+    <h2 class="truncate text-base font-semibold text-foreground"><%= ledger.name %></h2>
+    <% if Current.ledger == ledger %>
+      <span class="rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">Active</span>
+    <% end %>
+  </div>
+
+  <% if ledger.description.present? %>
+    <p class="line-clamp-2 text-sm text-muted-foreground"><%= ledger.description.to_plain_text %></p>
+  <% end %>
 </div>

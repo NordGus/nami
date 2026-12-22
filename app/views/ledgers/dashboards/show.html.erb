@@ -1,8 +1,43 @@
-<% content_for :title, @ledger.name %>
+<% content_for :title, "#{@ledger.name} — Nami" %>
 
-<div>
-  <h1><%= @ledger.name %></h1>
+<div class="space-y-6">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div class="space-y-1">
+      <h1 class="text-2xl font-semibold tracking-tight text-foreground"><%= @ledger.name %></h1>
+      <p class="text-sm text-muted-foreground">Ledger overview</p>
+    </div>
+
+    <%= link_to "Ledger settings",
+      edit_ledger_path(@ledger),
+      class: "inline-flex items-center justify-center rounded-md border border-border bg-background px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring" %>
+  </div>
+
   <% if @ledger.description.present? %>
-    <div><%= @ledger.description %></div>
+    <section class="rounded-xl border border-border bg-card p-6 text-card-foreground shadow-xs">
+      <div class="prose max-w-none text-sm text-foreground">
+        <%= @ledger.description %>
+      </div>
+    </section>
   <% end %>
+
+  <section
+    data-testid="upcoming-modules"
+    class="rounded-xl border border-dashed border-border bg-card/50 p-6 text-card-foreground"
+  >
+    <div class="space-y-1">
+      <h2 class="text-base font-semibold text-foreground">Financial modules</h2>
+      <p class="text-sm text-muted-foreground">
+        Accounts, transactions, budgets, and ledger files will appear here as modules are added.
+      </p>
+    </div>
+
+    <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <% %w[Accounts Transactions Budget Files].each do |module_name| %>
+        <div class="rounded-lg border border-border bg-background p-4">
+          <p class="text-sm font-medium text-foreground"><%= module_name %></p>
+          <p class="mt-1 text-xs text-muted-foreground">Coming soon</p>
+        </div>
+      <% end %>
+    </div>
+  </section>
 </div>

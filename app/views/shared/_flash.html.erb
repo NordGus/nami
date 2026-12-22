@@ -1,0 +1,23 @@
+<% if flash[:notice].present? || flash[:alert].present? %>
+  <div class="space-y-3" data-testid="flash-messages">
+    <% if flash[:notice].present? %>
+      <div
+        id="notice"
+        role="status"
+        class="rounded-lg border border-success/30 bg-success/10 px-4 py-3 text-sm font-medium text-success"
+      >
+        <%= flash[:notice] %>
+      </div>
+    <% end %>
+
+    <% if flash[:alert].present? %>
+      <div
+        id="alert"
+        role="alert"
+        class="rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive"
+      >
+        <%= flash[:alert] %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

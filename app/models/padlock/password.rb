@@ -57,6 +57,8 @@ class Padlock::Password < ApplicationRecord
     end
 
     replacement_password
+  rescue ActiveRecord::RecordInvalid
+    replacement_password
   end
 
   private

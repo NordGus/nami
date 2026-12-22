@@ -44,14 +44,29 @@ module Ledgers
       assert_equal @personal.id, Current.session.reload.ledger_id
     end
 
-    test "renders dashboard when ledger_id matches Current.ledger" do
+    test "renders dashboard in active ledger shell with sidebar, switcher, navigation, and description" do
       sign_in_as(@adventurer)
+      @personal.update!(description: "<p>Monthly household budget notes</p>")
       Current.session.update!(ledger: @personal)
 
       get ledger_dashboard_path(@personal)
 
       assert_response :success
-      assert_match @personal.name, response.body
+      assert_select "[data-layout='ledger-shell']"
+      assert_select "[data-controller='sidebar']"
+      assert_select "button[data-action='click->sidebar#handleOpen']"
+      assert_select "aside" do
+        assert_select "[data-controller='ledger-switcher'][data-ledger-switcher-url-value='#{ledgers_path(format: :turbo_stream)}']"
+        assert_select "#ledger_switcher_list"
+        assert_select "summary", /#{@personal.name}/
+        assert_select "nav a[href='#{ledger_dashboard_path(@personal)}']", /Dashboard/
+        assert_select "nav a[href='#{edit_ledger_path(@personal)}']", /Ledger settings/
+        assert_select "form[action='#{session_path}'] button", /Sign out/
+        assert_match @adventurer.name, response.body
+      end
+      assert_select "main h1", @personal.name
+      assert_match "Monthly household budget notes", response.body
+      assert_select "[data-testid='upcoming-modules']"
     end
 
     test "redirects to ledgers index after active ledger is soft-deleted" do

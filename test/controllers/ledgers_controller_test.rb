@@ -18,12 +18,21 @@ class LedgersControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_session_path
   end
 
-  test "index lists only active ledgers led by Current.character" do
+  test "index lists only active ledgers led by Current.character in clean management layout" do
     sign_in_as(@adventurer)
 
     get ledgers_path
 
     assert_response :success
+    assert_select "[data-layout='ledger-management']"
+    assert_select "[data-layout='ledger-shell']", count: 0
+    assert_select "header", /Nami/
+    assert_select "header", /#{@adventurer.name}/
+    assert_select "header form[action='#{session_path}'] button", /Sign out/
+    assert_select "a[href='#{new_ledger_path}']"
+    assert_select "form[action='#{select_ledger_path(@personal)}']"
+    assert_select "a[href='#{edit_ledger_path(@personal)}']"
+    assert_select "form[action='#{ledger_path(@personal)}'] button[data-turbo-confirm]"
     assert_match @personal.name, response.body
     assert_match @guild.name, response.body
     assert_no_match @other_ledger.name, response.body
@@ -32,23 +41,32 @@ class LedgersControllerTest < ActionDispatch::IntegrationTest
 
   test "index responds to turbo_stream with active ledgers for switcher" do
     sign_in_as(@adventurer)
+    Current.session.update!(ledger: @personal)
 
     get ledgers_path(format: :turbo_stream)
 
     assert_response :success
     assert_equal Mime[:turbo_stream].to_s, response.media_type
+    assert_select "turbo-stream[action='replace'][target='ledger_switcher_list']"
+    assert_select "form[action='#{select_ledger_path(@personal)}']"
+    assert_select "form[action='#{select_ledger_path(@guild)}']"
+    assert_select "a[href='#{ledgers_path}']"
+    assert_select "a[href='#{new_ledger_path}']"
     assert_match @personal.name, response.body
     assert_match @guild.name, response.body
     assert_no_match @other_ledger.name, response.body
     assert_no_match @deleted_ledger.name, response.body
   end
 
-  test "new renders form" do
+  test "new renders form with name and rich text description in clean management layout" do
     sign_in_as(@adventurer)
 
     get new_ledger_path
 
     assert_response :success
+    assert_select "[data-layout='ledger-management']"
+    assert_select "input[name='ledger[name]']"
+    assert_select "lexxy-editor[name='ledger[description]']"
   end
 
   test "create assigns Current.character as leader, activates ledger on session, and redirects to dashboard" do
@@ -83,12 +101,18 @@ class LedgersControllerTest < ActionDispatch::IntegrationTest
     assert_nil Current.session.reload.ledger_id
   end
 
-  test "edit renders for active ledger led by Current.character" do
+  test "edit renders for active ledger led by Current.character in clean management layout" do
     sign_in_as(@adventurer)
+    Current.session.update!(ledger: @personal)
 
     get edit_ledger_path(@personal)
 
     assert_response :success
+    assert_select "[data-layout='ledger-management']"
+    assert_select "[data-layout='ledger-shell']", count: 0
+    assert_select "input[name='ledger[name]'][value='#{@personal.name}']"
+    assert_select "lexxy-editor[name='ledger[description]']"
+    assert_select "form[action='#{ledger_path(@personal)}'] button[data-turbo-confirm]"
   end
 
   test "edit returns not_found for another character's ledger" do

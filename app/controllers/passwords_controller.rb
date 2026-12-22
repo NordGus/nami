@@ -1,4 +1,6 @@
 class PasswordsController < ApplicationController
+  layout "authentication"
+
   allow_unauthenticated_access
   before_action :set_padlock_password_by_token, only: %i[ edit update ]
   rate_limit to: 10, within: 3.minutes, only: :create, with: -> { redirect_to new_password_path, alert: "Try again later." }
@@ -7,7 +9,8 @@ class PasswordsController < ApplicationController
   end
 
   def create
-    human = Character.humans.active.find_by(username: { key: params[:email_address] })
+    username_record = Padlock::Username.find_by(key: params[:email_address])
+    human = Character.humans.active.find_by(id: username_record&.holder_id)
 
     Padlock::Password::OnForgottenJob.perform_later(human)
 
@@ -33,7 +36,7 @@ class PasswordsController < ApplicationController
   private
     def set_padlock_password_by_token
       @password = Padlock::Password.active.find_by_key_reset_token!(params[:token])
-    rescue ActiveSupport::MessageVerifier::InvalidSignature
+    rescue ActiveSupport::MessageVerifier::InvalidSignature, ActiveRecord::RecordNotFound
       redirect_to new_password_path, alert: "Password reset link is invalid or has expired."
     end
 

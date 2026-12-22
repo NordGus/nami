@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <title><%= content_for(:title) || "Nami" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,14 +20,36 @@
     <link rel="apple-touch-icon" href="/icon.png">
 
     <%= stylesheet_link_tag "lexxy", "data-turbo-track": "reload" %>
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="h-screen max-h-screen min-h-screen">
-    <main class="container m-auto flex">
-      <%= yield %>
-    </main>
+  <body class="min-h-screen bg-background text-foreground antialiased" data-layout="ledger-management">
+    <div class="flex min-h-screen flex-col">
+      <header class="border-b border-border bg-card">
+        <div class="mx-auto flex h-14 w-full max-w-4xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <%= link_to "Nami",
+            root_path,
+            class: "text-base font-semibold tracking-tight text-foreground hover:text-foreground/80 focus:outline-none focus:ring-2 focus:ring-ring rounded-sm" %>
+
+          <% if Current.character.present? %>
+            <div class="flex items-center gap-3">
+              <span class="text-sm text-muted-foreground"><%= Current.character.name %></span>
+              <%= button_to "Sign out",
+                session_path,
+                method: :delete,
+                class: "rounded-md border border-border bg-background px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer" %>
+            </div>
+          <% end %>
+        </div>
+      </header>
+
+      <main class="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+        <div class="space-y-6">
+          <%= render "shared/flash" %>
+          <%= yield %>
+        </div>
+      </main>
+    </div>
   </body>
 </html>
