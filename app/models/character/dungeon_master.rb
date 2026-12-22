@@ -18,6 +18,10 @@ class Character::DungeonMaster < Character
     true
   end
 
+  def dungeon_master?
+    true
+  end
+
   private
 
   def there_can_be_only_one_master

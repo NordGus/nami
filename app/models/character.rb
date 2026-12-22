@@ -18,6 +18,10 @@ class Character < ApplicationRecord
     false
   end
 
+  def dungeon_master?
+    false
+  end
+
   def deleted?
     deleted_at.present?
   end
