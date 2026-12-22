@@ -1,13 +1,18 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  type: 
-  name: MyString
-  deleted_at: 2026-12-16 23:54:08
-  master_id: one
+dungeon_master:
+  type: Character::DungeonMaster
+  name: Dungeon Master
 
-two:
-  type: 
-  name: MyString
-  deleted_at: 2026-12-16 23:54:08
-  master_id: two
+adventurer:
+  type: Character::Adventurer
+  name: Adventurer
+
+other_adventurer:
+  type: Character::Adventurer
+  name: Other Adventurer
+
+familiar:
+  type: Character::Familiar
+  name: Familiar
+  master: adventurer

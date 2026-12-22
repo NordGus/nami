@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_005931) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_051651) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -70,7 +70,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_005931) do
     t.datetime "updated_at", null: false
     t.index ["deleted_at"], name: "ledgers_deleted_at_index"
     t.index ["leader_id"], name: "index_ledgers_on_leader_id"
-    t.index ["name", "leader_id"], name: "ledgers_name_uniqueness_constraint", unique: true
+    t.index ["name", "leader_id"], name: "ledgers_name_uniqueness_constraint", unique: true, where: "deleted_at IS NULL"
   end
 
   create_table "padlock_passwords", force: :cascade do |t|
@@ -109,9 +109,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_005931) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "ledger_id"
+    t.string "token", null: false
     t.index ["character_id"], name: "index_sessions_on_character_id"
     t.index ["last_accessed_at"], name: "sessions_last_accessed_at_index"
     t.index ["ledger_id"], name: "index_sessions_on_ledger_id"
+    t.index ["token"], name: "sessions_token_uniqueness_index", unique: true
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"

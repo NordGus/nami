@@ -5,12 +5,27 @@ class Ledger < ApplicationRecord
 
   has_rich_text :description
 
-  validates :name, presence: true, uniqueness: { scope: :leader_id }
+  validates :name, presence: true, uniqueness: { scope: :leader_id, conditions: -> { active } }
   validates :leader_id, presence: true
   validate :can_only_be_lead_by_humans
 
   scope :active, -> { where(deleted_at: nil) }
-  scope :inactive, -> { where.not(deleted_at: nil) }
+  scope :deleted, -> { where.not(deleted_at: nil) }
+
+  def deleted?
+    deleted_at.present?
+  end
+
+  def soft_delete!
+    return if deleted?
+
+    transaction do
+      update!(deleted_at: Time.current)
+      sessions.update_all(ledger_id: nil)
+    end
+
+    OnDeletedJob.perform_later(self)
+  end
 
   private
 

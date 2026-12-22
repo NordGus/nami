@@ -1,11 +1,18 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  name: MyString
-  leader: one
-  deleted_at: 2026-12-22 00:26:19
+personal:
+  name: Personal
+  leader: adventurer
 
-two:
-  name: MyString
-  leader: two
-  deleted_at: 2026-12-22 00:26:19
+guild:
+  name: Guild Treasury
+  leader: adventurer
+
+dungeon_master_ledger:
+  name: Master Ledger
+  leader: dungeon_master
+
+deleted_ledger:
+  name: Old Campaign
+  leader: adventurer
+  deleted_at: <%= 1.day.ago %>

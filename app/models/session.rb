@@ -7,14 +7,15 @@ class Session < ApplicationRecord
   belongs_to :character, -> { humans }, class_name: "Character", foreign_key: :character_id
 
   # This is for Web UI ease of maintenance
-  belongs_to :ledger, -> { active }, class_name: "Ledger", foreign_key: :ledger_id
+  belongs_to :ledger, -> { active }, class_name: "Ledger", foreign_key: :ledger_id, optional: true
 
   validates :character_id, presence: true
-  validates :expires_at, presence: true, comparison: { greater_than: Time.current }
+  validates :expires_at, presence: true, comparison: { greater_than: -> { Time.current } }
   validates :last_accessed_at, presence: true
   validate :character_must_be_human
 
   before_validation :set_expires_at, on: :create
+  before_validation :set_last_accessed_at, on: :create
 
   after_create_commit :start_expiration_timer
 
@@ -29,6 +30,10 @@ class Session < ApplicationRecord
 
   def set_expires_at
     self.expires_at = SHELF_LIFE.from_now
+  end
+
+  def set_last_accessed_at
+    self.last_accessed_at ||= Time.current
   end
 
   def start_expiration_timer
