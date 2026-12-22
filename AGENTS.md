@@ -6,7 +6,7 @@ Issues and specs are tracked in GitHub Issues (`NordGus/nami`) via `gh`. See `do
 
 ### Triage labels
 
-Uses the five default canonical triage labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
@@ -16,14 +16,10 @@ Single-context layout (`GLOSSARY.md` and `docs/adr/` at the repo root, created l
 
 Architecture, dependency, deployment, or scope decisions: see `docs/general-vision-and-scope.md`.
 
-### Rails conventions
+### Coding standards & Rails conventions
 
-Before creating or modifying Rails code, load and follow the relevant `superpowers-rails` convention skills (`rails-migration-conventions`, `rails-model-conventions`, `rails-controller-conventions`, `rails-view-conventions`, `rails-job-conventions`, `rails-stimulus-conventions`, `rails-policy-conventions`, `rails-testing-conventions`).
-
-### Tools
-
-Remember that you're inside a rails application, remember to use rails `bin/rails`.
+For Nami's stack overrides and review rules, see `CODING_STANDARDS.md`. Before creating or modifying Rails code, load the relevant `superpowers-rails` convention skill (`rails-migration-conventions`, `rails-model-conventions`, `rails-controller-conventions`, `rails-view-conventions`, `rails-job-conventions`, `rails-stimulus-conventions`).
 
 ### Verification
 
-Run `bin/ci` before completing work (covers setup, RuboCop, Brakeman, bundler-audit, importmap audit, tests, and seeds).
+Run `bin/ci` before completing work.
