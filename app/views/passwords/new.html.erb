@@ -8,13 +8,13 @@
 
   <%= form_with url: passwords_path, class: "space-y-4" do |form| %>
     <div class="space-y-1.5">
-      <%= form.label :email_address, "Username", class: "block text-sm font-medium text-foreground" %>
-      <%= form.text_field :email_address,
+      <%= form.label :username, "Username", class: "block text-sm font-medium text-foreground" %>
+      <%= form.text_field :username,
         required: true,
         autofocus: true,
         autocomplete: "username",
         placeholder: "Enter your username",
-        value: params[:email_address],
+        value: params[:username],
         class: "block w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" %>
     </div>
 

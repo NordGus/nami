@@ -16,6 +16,14 @@ class SessionTest < ActiveSupport::TestCase
     assert_equal ledgers(:personal), session.ledger
   end
 
+  test "activate_ledger! updates the session's active ledger" do
+    session = Session.create!(character: characters(:adventurer))
+
+    session.activate_ledger!(ledgers(:personal))
+
+    assert_equal ledgers(:personal), session.reload.ledger
+  end
+
   test "rejects non-human characters" do
     session = Session.new(character: characters(:familiar))
 

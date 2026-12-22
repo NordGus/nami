@@ -1,5 +1,6 @@
 class LedgersController < ApplicationController
   before_action :set_ledger, only: %i[ edit update destroy select ]
+  helper_method :ledger_return_path
 
   def index
     @ledgers = Current.character.led_ledgers.active.order(:name)
@@ -21,7 +22,7 @@ class LedgersController < ApplicationController
     @ledger = Current.character.led_ledgers.build(ledger_params)
 
     if @ledger.save
-      Current.session.update!(ledger: @ledger)
+      Current.session.activate_ledger!(@ledger)
       redirect_to ledger_dashboard_path(@ledger), notice: "Ledger was successfully created."
     else
       render :new, status: :unprocessable_content
@@ -30,15 +31,14 @@ class LedgersController < ApplicationController
 
   def update
     if @ledger.update(ledger_params)
-      redirect_target = Current.ledger == @ledger ? ledger_dashboard_path(@ledger) : ledgers_path
-      redirect_to redirect_target, notice: "Ledger was successfully updated.", status: :see_other
+      redirect_to ledger_return_path(@ledger), notice: "Ledger was successfully updated.", status: :see_other
     else
       render :edit, status: :unprocessable_content
     end
   end
 
   def select
-    Current.session.update!(ledger: @ledger)
+    Current.session.activate_ledger!(@ledger)
     redirect_to ledger_dashboard_path(@ledger), status: :see_other
   end
 
@@ -54,5 +54,9 @@ class LedgersController < ApplicationController
 
     def ledger_params
       params.expect(ledger: [ :name, :description ])
+    end
+
+    def ledger_return_path(ledger)
+      Current.ledger == ledger ? ledger_dashboard_path(ledger) : ledgers_path
     end
 end

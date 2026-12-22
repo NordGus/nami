@@ -26,9 +26,16 @@ class Character < ApplicationRecord
     deleted_at.present?
   end
 
-  def self.authenticate(username, password)
+  def self.find_active_human_by_username(username)
+    return nil if username.blank?
+
     username_record = Padlock::Username.find_by(key: username)
-    human = Padlock::Password.active.authenticate_by(holder_id: username_record&.holder_id, key: password)&.holder
+    humans.active.find_by(id: username_record&.holder_id)
+  end
+
+  def self.authenticate(username, password)
+    candidate = find_active_human_by_username(username)
+    human = Padlock::Password.active.authenticate_by(holder_id: candidate&.id, key: password)&.holder
 
     # I know this is weird but is the easiest way to prevent a possible race condition where the human character has been
     # deleted but the cleanup job has not run yet. I know I'm paranoid as fuck!

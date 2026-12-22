@@ -3,8 +3,7 @@ require "test_helper"
 class SessionsControllerTest < ActionDispatch::IntegrationTest
   setup do
     @adventurer = characters(:adventurer)
-    Padlock::Username.where(holder: @adventurer).delete_all
-    @adventurer.create_username!(key: "adventurer", last_used_at: Time.current)
+    assign_username(@adventurer, "adventurer")
   end
 
   test "new renders authentication layout" do

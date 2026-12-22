@@ -12,5 +12,9 @@ module ActiveSupport
     fixtures :all
 
     # Add more helper methods to be used by all tests here...
+    def assign_username(character, key)
+      Padlock::Username.where(holder: character).delete_all
+      character.create_username!(key:, last_used_at: Time.current)
+    end
   end
 end

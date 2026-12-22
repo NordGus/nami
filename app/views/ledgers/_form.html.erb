@@ -31,7 +31,7 @@
     <%= form.submit class: "rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card cursor-pointer" %>
 
     <%= link_to "Cancel",
-      (Current.ledger == ledger ? ledger_dashboard_path(ledger) : ledgers_path),
+      ledger_return_path(ledger),
       class: "rounded-md border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring" %>
   </div>
 <% end %>

@@ -5,8 +5,7 @@ class LedgerWorkflowTest < ActionDispatch::IntegrationTest
 
   setup do
     @adventurer = characters(:adventurer)
-    Padlock::Username.where(holder: @adventurer).delete_all
-    @adventurer.create_username!(key: "adventurer", last_used_at: Time.current)
+    assign_username(@adventurer, "adventurer")
     @personal = ledgers(:personal)
     @guild = ledgers(:guild)
   end

@@ -19,6 +19,10 @@ class Session < ApplicationRecord
 
   after_create_commit :start_expiration_timer
 
+  def activate_ledger!(ledger)
+    update!(ledger:)
+  end
+
   private
 
   def character_must_be_human

@@ -9,12 +9,11 @@ class PasswordsController < ApplicationController
   end
 
   def create
-    username_record = Padlock::Username.find_by(key: params[:email_address])
-    human = Character.humans.active.find_by(id: username_record&.holder_id)
+    human = Character.find_active_human_by_username(params[:username])
 
     Padlock::Password::OnForgottenJob.perform_later(human)
 
-    redirect_to new_session_path, notice: "Password reset instructions sent (if user with that email address exists)."
+    redirect_to new_session_path, notice: "Password reset instructions sent (if a character with that username exists)."
   end
 
   def edit

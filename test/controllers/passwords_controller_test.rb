@@ -5,8 +5,7 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
 
   setup do
     @adventurer = characters(:adventurer)
-    Padlock::Username.where(holder: @adventurer).delete_all
-    @adventurer.create_username!(key: "adventurer@example.com", last_used_at: Time.current)
+    assign_username(@adventurer, "adventurer@example.com")
     @password = @adventurer.password
   end
 
@@ -16,12 +15,13 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "[data-layout='authentication']"
     assert_select "form[action='#{passwords_path}']"
+    assert_select "input[name='username']"
     assert_select "a[href='#{new_session_path}']"
   end
 
   test "create enqueues forgotten password job for known character" do
     assert_enqueued_with(job: Padlock::Password::OnForgottenJob, args: [ @adventurer ]) do
-      post passwords_path, params: { email_address: "adventurer@example.com" }
+      post passwords_path, params: { username: "adventurer@example.com" }
     end
 
     assert_redirected_to new_session_path
@@ -31,7 +31,7 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
 
   test "create for an unknown character redirects with same notice" do
     assert_enqueued_with(job: Padlock::Password::OnForgottenJob, args: [ nil ]) do
-      post passwords_path, params: { email_address: "missing-character@example.com" }
+      post passwords_path, params: { username: "missing-character@example.com" }
     end
 
     assert_redirected_to new_session_path

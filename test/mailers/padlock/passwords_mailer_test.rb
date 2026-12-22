@@ -3,8 +3,7 @@ require "test_helper"
 class Padlock::PasswordsMailerTest < ActionMailer::TestCase
   setup do
     @adventurer = characters(:adventurer)
-    Padlock::Username.where(holder: @adventurer).delete_all
-    @adventurer.create_username!(key: "adventurer@example.com", last_used_at: Time.current)
+    assign_username(@adventurer, "adventurer@example.com")
   end
 
   test "reset" do
