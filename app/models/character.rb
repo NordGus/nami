@@ -5,6 +5,8 @@ class Character < ApplicationRecord
   belongs_to :master, class_name: "Character", foreign_key: :master_id, optional: true
   has_many :familiars, class_name: "Character", foreign_key: :master_id, dependent: :destroy
 
+  has_one :username, class_name: "Padlock::Username", foreign_key: :holder_id, dependent: :destroy
+
   validates :name, presence: true
   validates :type, presence: true
   validate :prevent_cyclic_master_owner_relationship
@@ -26,16 +28,8 @@ class Character < ApplicationRecord
     deleted_at.present?
   end
 
-  def self.find_active_human_by_username(username)
-    return nil if username.blank?
-
-    username_record = Padlock::Username.find_by(key: username)
-    humans.active.find_by(id: username_record&.holder_id)
-  end
-
   def self.authenticate(username, password)
-    candidate = find_active_human_by_username(username)
-    human = Padlock::Password.active.authenticate_by(holder_id: candidate&.id, key: password)&.holder
+    human = Padlock::Password.includes(:username).active.authenticate_by(username: { key: username }, key: password)&.holder
 
     # I know this is weird but is the easiest way to prevent a possible race condition where the human character has been
     # deleted but the cleanup job has not run yet. I know I'm paranoid as fuck!
