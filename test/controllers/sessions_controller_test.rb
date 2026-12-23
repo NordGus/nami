@@ -15,14 +15,11 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[href='#{new_password_path}']"
   end
 
-  test "create with valid credentials lands on root which redirects to ledgers" do
+  test "create with valid credentials redirects to ledgers" do
     post session_path, params: { username: "adventurer", password: "password123" }
 
-    assert_redirected_to root_url
-    assert cookies[:session_id].present?
-
-    follow_redirect!
     assert_redirected_to ledgers_path
+    assert cookies[:session_id].present?
   end
 
   test "create with invalid credentials" do

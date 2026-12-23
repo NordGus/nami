@@ -7,7 +7,8 @@ class LedgersController < ApplicationController
 
     respond_to do |format|
       format.html
-      format.turbo_stream
+      # TODO: My idea for reusing this for the ledger selection was wrong, these will need to be moved.
+      # format.turbo_stream
     end
   end
 

@@ -39,25 +39,6 @@ class LedgersControllerTest < ActionDispatch::IntegrationTest
     assert_no_match @deleted_ledger.name, response.body
   end
 
-  test "index responds to turbo_stream with active ledgers for switcher" do
-    sign_in_as(@adventurer)
-    Current.session.update!(ledger: @personal)
-
-    get ledgers_path(format: :turbo_stream)
-
-    assert_response :success
-    assert_equal Mime[:turbo_stream].to_s, response.media_type
-    assert_select "turbo-stream[action='replace'][target='ledger_switcher_list']"
-    assert_select "form[action='#{select_ledger_path(@personal)}']"
-    assert_select "form[action='#{select_ledger_path(@guild)}']"
-    assert_select "a[href='#{ledgers_path}']"
-    assert_select "a[href='#{new_ledger_path}']"
-    assert_match @personal.name, response.body
-    assert_match @guild.name, response.body
-    assert_no_match @other_ledger.name, response.body
-    assert_no_match @deleted_ledger.name, response.body
-  end
-
   test "new renders form with name and rich text description in clean management layout" do
     sign_in_as(@adventurer)
 
