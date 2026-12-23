@@ -8,7 +8,7 @@ class Padlock::Password < ApplicationRecord
   belongs_to :holder, class_name: "Character", foreign_key: :holder_id
   belongs_to :replaced_by, class_name: "Padlock::Password", foreign_key: :replaced_by_id, optional: true
 
-  has_one :username, class_name: "Padlock::Username", through: :holder
+  has_one :username, class_name: "Padlock::Username", through: :holder, source: :username
   has_one :previous_password, class_name: "Padlock::Password", foreign_key: :replaced_by_id
 
   validates :holder_id, presence: true

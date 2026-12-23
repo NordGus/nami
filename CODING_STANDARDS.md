@@ -12,7 +12,7 @@ Judgement-call standards and stack overrides for code review. Mechanical style a
 
 ## Judgement Calls
 
-- **Thin controllers & message passing**: Keep cross-model queries and multi-step state transitions on the owning model (e.g., `Character.find_active_human_by_username`, `Session#activate_ledger!`, `Ledger#soft_delete!`).
+- **Thin controllers & message passing**: Keep cross-model queries and multi-step state transitions on the owning model (e.g., `Session#activate_ledger!`, `Ledger#soft_delete!`).
 - **Domain terminology**: Follow `GLOSSARY.md` in code, routes, params, and user-facing copy (avoid discouraged synonyms like "user", "workspace", "credential", or "archive").
 - **Shared layout & test setup**: Extract repeated layout chrome (e.g., `app/views/shared/_head.html.erb`, `app/views/shared/_flash.html.erb`) and repeated test setup helpers (`test/test_helper.rb`) rather than duplicating them across files.
 - **Turbo-first UI**: Prefer Turbo Frames/Streams over custom `fetch` in Stimulus unless a spec explicitly requires a custom `.turbo_stream` fetch (such as the lazy-loaded Ledger switcher).
