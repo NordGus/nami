@@ -9,7 +9,7 @@ class PasswordsController < ApplicationController
   end
 
   def create
-    human = Character.find_active_human_by_username(params[:username])
+    human = Character.humans.active.includes(:username).find_by(username: { key: params[:username] })
 
     Padlock::Password::OnForgottenJob.perform_later(human)
 
