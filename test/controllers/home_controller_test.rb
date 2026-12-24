@@ -20,7 +20,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to ledgers_path
   end
 
-  test "redirects to active ledger dashboard when Current.ledger is present" do
+  test "redirects to selected ledger dashboard when Current.ledger is present" do
     sign_in_as(@adventurer)
     Current.session.update!(ledger: @personal)
 

@@ -11,7 +11,6 @@ class Ledger < ApplicationRecord
 
   scope :active, -> { where(deleted_at: nil) }
   scope :deleted, -> { where.not(deleted_at: nil) }
-  scope :except_current, -> { where.not(id: Current.ledger&.id) }
 
   def deleted?
     deleted_at.present?

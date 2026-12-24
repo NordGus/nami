@@ -19,7 +19,7 @@ class Session < ApplicationRecord
 
   after_create_commit :start_expiration_timer
 
-  def activate_ledger!(ledger)
+  def select_ledger!(ledger)
     update!(ledger:)
   end
 

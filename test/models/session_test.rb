@@ -1,7 +1,7 @@
 require "test_helper"
 
 class SessionTest < ActiveSupport::TestCase
-  test "allows creating a session without an active ledger" do
+  test "allows creating a session without a selected ledger" do
     session = Session.new(character: characters(:adventurer))
 
     assert session.valid?, session.errors.full_messages.to_sentence
@@ -16,10 +16,10 @@ class SessionTest < ActiveSupport::TestCase
     assert_equal ledgers(:personal), session.ledger
   end
 
-  test "activate_ledger! updates the session's active ledger" do
+  test "select_ledger! updates the session's selected ledger" do
     session = Session.create!(character: characters(:adventurer))
 
-    session.activate_ledger!(ledgers(:personal))
+    session.select_ledger!(ledgers(:personal))
 
     assert_equal ledgers(:personal), session.reload.ledger
   end

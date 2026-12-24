@@ -1,15 +1,9 @@
 <% content_for :title, "#{@ledger.name} — Nami" %>
 
 <div class="space-y-6">
-  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-    <div class="space-y-1">
-      <h1 class="text-2xl font-semibold tracking-tight text-foreground"><%= @ledger.name %></h1>
-      <p class="text-sm text-muted-foreground">Ledger overview</p>
-    </div>
-
-    <%= link_to "Ledger settings",
-      edit_ledger_path(@ledger),
-      class: "inline-flex items-center justify-center rounded-md border border-border bg-background px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring" %>
+  <div class="space-y-1">
+    <h1 class="text-2xl font-semibold tracking-tight text-foreground"><%= @ledger.name %></h1>
+    <p class="text-sm text-muted-foreground">Ledger overview</p>
   </div>
 
   <% if @ledger.description.present? %>

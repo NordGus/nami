@@ -39,6 +39,20 @@ class LedgersControllerTest < ActionDispatch::IntegrationTest
     assert_no_match @deleted_ledger.name, response.body
   end
 
+  test "index keeps Current.ledger selected, showing Selected badge and Open link for it" do
+    sign_in_as(@adventurer)
+    Current.session.update!(ledger: @personal)
+
+    get ledgers_path
+
+    assert_response :success
+    assert_equal @personal.id, Current.session.reload.ledger_id
+    assert_select "##{dom_id(@personal)}", /Selected/
+    assert_select "a[href='#{ledger_dashboard_path(@personal)}']", "Open"
+    assert_select "form[action='#{select_ledger_path(@personal)}']", count: 0
+    assert_select "form[action='#{select_ledger_path(@guild)}']"
+  end
+
   test "new renders form with name and rich text description in clean management layout" do
     sign_in_as(@adventurer)
 
@@ -50,7 +64,7 @@ class LedgersControllerTest < ActionDispatch::IntegrationTest
     assert_select "lexxy-editor[name='ledger[description]']"
   end
 
-  test "create assigns Current.character as leader, activates ledger on session, and redirects to dashboard" do
+  test "create assigns Current.character as leader, selects ledger on session, and redirects to dashboard" do
     sign_in_as(@adventurer)
 
     assert_difference -> { @adventurer.led_ledgers.active.count }, 1 do
@@ -93,6 +107,7 @@ class LedgersControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-layout='ledger-shell']", count: 0
     assert_select "input[name='ledger[name]'][value='#{@personal.name}']"
     assert_select "lexxy-editor[name='ledger[description]']"
+    assert_select "a[href='#{ledgers_path}']", "Cancel"
     assert_select "form[action='#{ledger_path(@personal)}'] button[data-turbo-confirm]"
   end
 
@@ -125,7 +140,7 @@ class LedgersControllerTest < ActionDispatch::IntegrationTest
     assert_includes @personal.description.to_plain_text, "Updated notes"
   end
 
-  test "update redirects to ledger dashboard when updating the active ledger" do
+  test "update redirects to ledgers index even when updating the selected ledger" do
     sign_in_as(@adventurer)
     Current.session.update!(ledger: @personal)
 
@@ -133,7 +148,7 @@ class LedgersControllerTest < ActionDispatch::IntegrationTest
       ledger: { name: "Personal Vault" }
     }
 
-    assert_redirected_to ledger_dashboard_path(@personal)
+    assert_redirected_to ledgers_path
     assert_equal "Personal Vault", @personal.reload.name
   end
 

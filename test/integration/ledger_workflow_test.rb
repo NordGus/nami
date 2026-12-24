@@ -26,27 +26,32 @@ class LedgerWorkflowTest < ActionDispatch::IntegrationTest
     assert_select "[data-layout='ledger-shell']", count: 0
     assert_select "h1", "Ledgers"
 
-    # 3. Select a Ledger -> lands on active Ledger shell dashboard
+    # 3. Select a Ledger -> lands on Selected Ledger shell dashboard
     post select_ledger_path(@personal)
     assert_redirected_to ledger_dashboard_path(@personal)
     follow_redirect!
 
     assert_response :success
     assert_select "[data-layout='ledger-shell']"
-    assert_select "aside summary", /#{@personal.name}/
+    assert_select "aside a#ledger_switcher[href='#{ledgers_path}']", /#{@personal.name}/
     assert_select "main h1", @personal.name
 
-    # 4. Switch active Ledger
+    # 4. Navigate to Ledgers list to switch Selected Ledger
+    get ledgers_path
+    assert_response :success
+    assert_select "##{dom_id(@personal)}", /Selected/
+    assert_select "a[href='#{ledger_dashboard_path(@personal)}']", "Open"
+
     post select_ledger_path(@guild)
     assert_redirected_to ledger_dashboard_path(@guild)
     follow_redirect!
 
     assert_response :success
     assert_select "[data-layout='ledger-shell']"
-    assert_select "aside summary", /#{@guild.name}/
+    assert_select "aside a#ledger_switcher[href='#{ledgers_path}']", /#{@guild.name}/
     assert_select "main h1", @guild.name
 
-    # 5. Create a new Ledger -> activates it and shows name + rich-text description on dashboard
+    # 5. Create a new Ledger -> selects it and shows name + rich-text description on dashboard
     get new_ledger_path
     assert_response :success
     assert_select "[data-layout='ledger-management']"
@@ -67,7 +72,7 @@ class LedgerWorkflowTest < ActionDispatch::IntegrationTest
     assert_select "main h1", "Campaign Treasury"
     assert_match "Shared party gold and upkeep", response.body
 
-    # 6. Edit Ledger via Ledger settings (clean management layout, no sidebar)
+    # 6. Edit Ledger from /ledgers (clean management layout, returns to /ledgers)
     get edit_ledger_path(created)
     assert_response :success
     assert_select "[data-layout='ledger-management']"
@@ -79,15 +84,16 @@ class LedgerWorkflowTest < ActionDispatch::IntegrationTest
         description: "<p>Updated vault notes</p>"
       }
     }
-    assert_redirected_to ledger_dashboard_path(created)
+    assert_redirected_to ledgers_path
     follow_redirect!
 
     assert_response :success
+    assert_select "[data-layout='ledger-management']"
     assert_select "[role='status']", /Ledger was successfully updated/
-    assert_select "main h1", "Campaign Vault"
+    assert_match "Campaign Vault", response.body
     assert_match "Updated vault notes", response.body
 
-    # 7. Delete active Ledger -> soft-deletes, clears session, enqueues cleanup, allows immediate name reuse
+    # 7. Delete Selected Ledger -> soft-deletes, clears session, enqueues cleanup, allows immediate name reuse
     assert_enqueued_with(job: Ledger::OnDeletedJob, args: [ created ]) do
       delete ledger_path(created)
     end

@@ -49,3 +49,11 @@ _Avoid_: Workspace, Book
 **Leader**:
 The human **Character** (**Adventurer** or **Dungeon Master**) who owns and leads a **Ledger**.
 _Avoid_: Owner, Ledger admin
+
+**Active Ledger**:
+A **Ledger** that has not been deleted and remains available for use.
+_Avoid_: Live ledger, Open ledger, Non-deleted ledger
+
+**Selected Ledger**:
+The **Active Ledger** currently chosen for a human **Character**'s session.
+_Avoid_: Active ledger, Current ledger, Open ledger
