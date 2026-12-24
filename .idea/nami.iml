@@ -47,7 +47,7 @@
     <orderEntry type="library" scope="PROVIDED" name="bcrypt_pbkdf (v1.1.2, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="bigdecimal (v4.1.4, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="bindex (v0.8.1, mise: 4.0.10) [gem]" level="project" />
-    <orderEntry type="library" scope="PROVIDED" name="bootsnap (v1.27.0, mise: 4.0.10) [gem]" level="project" />
+    <orderEntry type="library" scope="PROVIDED" name="bootsnap (v1.27.1, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="TEST" name="brakeman (v8.1.1, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="builder (v3.3.0, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="bundler (v4.0.23, mise: 4.0.10) [gem]" level="project" />
@@ -58,7 +58,7 @@
     <orderEntry type="library" scope="PROVIDED" name="date (v3.7.0, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="debug (v1.11.2, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="dotenv (v3.2.0, mise: 4.0.10) [gem]" level="project" />
-    <orderEntry type="library" scope="PROVIDED" name="drb (v2.3.0, mise: 4.0.10) [gem]" level="project" />
+    <orderEntry type="library" scope="PROVIDED" name="drb (v2.3.2, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="ed25519 (v1.4.0, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="erb (v6.1.0, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="erubi (v1.13.1, mise: 4.0.10) [gem]" level="project" />
@@ -71,8 +71,8 @@
     <orderEntry type="library" scope="PROVIDED" name="io-console (v0.9.6, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="irb (v1.19.0, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="jbuilder (v2.15.1, mise: 4.0.10) [gem]" level="project" />
-    <orderEntry type="library" scope="PROVIDED" name="json (v3.3.0, mise: 4.0.10) [gem]" level="project" />
-    <orderEntry type="library" scope="PROVIDED" name="kamal (v2.12.0, mise: 4.0.10) [gem]" level="project" />
+    <orderEntry type="library" scope="PROVIDED" name="json (v3.3.2, mise: 4.0.10) [gem]" level="project" />
+    <orderEntry type="library" scope="PROVIDED" name="kamal (v2.13.0, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="language_server-protocol (v3.17.0.6, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="lefthook (v2.3.3, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="lexxy (v0.9.33, mise: 4.0.10) [gem]" level="project" />
@@ -83,16 +83,17 @@
     <orderEntry type="library" scope="PROVIDED" name="marcel (v1.2.1, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="mini_mime (v1.1.5, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="minitest (v6.1.0, mise: 4.0.10) [gem]" level="project" />
-    <orderEntry type="library" scope="PROVIDED" name="msgpack (v1.8.7, mise: 4.0.10) [gem]" level="project" />
+    <orderEntry type="library" scope="PROVIDED" name="msgpack (v1.8.8, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="net-imap (v0.6.9, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="net-pop (v0.1.2, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="net-protocol (v0.4.0, mise: 4.0.10) [gem]" level="project" />
-    <orderEntry type="library" scope="PROVIDED" name="net-scp (v4.2.1, mise: 4.0.10) [gem]" level="project" />
-    <orderEntry type="library" scope="PROVIDED" name="net-sftp (v4.1.1, mise: 4.0.10) [gem]" level="project" />
+    <orderEntry type="library" scope="PROVIDED" name="net-scp (v4.2.2, mise: 4.0.10) [gem]" level="project" />
+    <orderEntry type="library" scope="PROVIDED" name="net-sftp (v4.2.1, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="net-smtp (v0.5.2, mise: 4.0.10) [gem]" level="project" />
-    <orderEntry type="library" scope="PROVIDED" name="net-ssh (v7.3.10, mise: 4.0.10) [gem]" level="project" />
+    <orderEntry type="library" scope="PROVIDED" name="net-ssh (v8.3.0, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="nio4r (v2.7.5, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="nokogiri (v1.19.7, mise: 4.0.10) [gem]" level="project" />
+    <orderEntry type="library" scope="PROVIDED" name="openssl (v4.1.0, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="ostruct (v0.6.3, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="parallel (v2.3.0, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="parser (v3.3.13.0, mise: 4.0.10) [gem]" level="project" />
@@ -113,8 +114,8 @@
     <orderEntry type="library" scope="PROVIDED" name="railties (v8.1.4.1, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="rainbow (v3.1.1, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="rake (v13.4.2, mise: 4.0.10) [gem]" level="project" />
-    <orderEntry type="library" scope="PROVIDED" name="rbs (v4.3.0, mise: 4.0.10) [gem]" level="project" />
-    <orderEntry type="library" scope="PROVIDED" name="rdoc (v8.1.0, mise: 4.0.10) [gem]" level="project" />
+    <orderEntry type="library" scope="PROVIDED" name="rbs (v4.4.0, mise: 4.0.10) [gem]" level="project" />
+    <orderEntry type="library" scope="PROVIDED" name="rdoc (v8.2.0, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="regexp_parser (v2.13.1, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="reline (v0.8.0, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="rubocop (v1.92.2, mise: 4.0.10) [gem]" level="project" />
@@ -140,7 +141,7 @@
     <orderEntry type="library" scope="PROVIDED" name="tzinfo (v2.0.6, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="unicode-display_width (v3.3.0, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="unicode-emoji (v4.3.0, mise: 4.0.10) [gem]" level="project" />
-    <orderEntry type="library" scope="PROVIDED" name="uri (v1.1.3, mise: 4.0.10) [gem]" level="project" />
+    <orderEntry type="library" scope="PROVIDED" name="uri (v1.1.4, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="useragent (v0.16.11, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="web-console (v4.3.0, mise: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="websocket-driver (v0.9.2, mise: 4.0.10) [gem]" level="project" />
