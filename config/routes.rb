@@ -2,9 +2,7 @@ Rails.application.routes.draw do
   root "home#show"
 
   resources :ledgers, except: :show do
-    member do
-      post :select
-    end
+    post :select, on: :member
 
     resource :dashboard, only: :show, module: :ledgers
   end
