@@ -1,0 +1,18 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+available:
+  key: available_invitation_key
+  issuer: dungeon_master
+  expires_at: <%= 2.hours.from_now %>
+
+accepted:
+  key: accepted_invitation_key
+  holder: adventurer
+  issuer: dungeon_master
+  expires_at: <%= 2.hours.from_now %>
+  accepted_at: <%= 1.hour.ago %>
+
+expired:
+  key: expired_invitation_key
+  issuer: dungeon_master
+  expires_at: <%= 1.hour.ago %>
