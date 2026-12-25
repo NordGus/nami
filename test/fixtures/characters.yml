@@ -1,0 +1,18 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+dungeon_master:
+  type: Character::DungeonMaster
+  name: Dungeon Master
+
+adventurer:
+  type: Character::Adventurer
+  name: Adventurer
+
+other_adventurer:
+  type: Character::Adventurer
+  name: Other Adventurer
+
+familiar:
+  type: Character::Familiar
+  name: Familiar
+  master: adventurer

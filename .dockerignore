@@ -55,3 +55,6 @@
 
 # Ignore my .agent configurations
 /.agents
+
+# Ignore my .agent configurations
+/docs

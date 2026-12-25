@@ -1,0 +1,52 @@
+class LedgersController < ApplicationController
+  before_action :set_ledger, only: %i[ edit update destroy select ]
+
+  def index
+    @ledgers = Current.character.led_ledgers.active.order(:name)
+  end
+
+  def new
+    @ledger = Current.character.led_ledgers.build
+  end
+
+  def edit
+  end
+
+  def create
+    @ledger = Current.character.led_ledgers.build(ledger_params)
+
+    if @ledger.save
+      Current.session.select_ledger!(@ledger)
+      redirect_to ledger_dashboard_path(@ledger), notice: "Ledger was successfully created."
+    else
+      render :new, status: :unprocessable_content
+    end
+  end
+
+  def update
+    if @ledger.update(ledger_params)
+      redirect_to ledgers_path, notice: "Ledger was successfully updated.", status: :see_other
+    else
+      render :edit, status: :unprocessable_content
+    end
+  end
+
+  def select
+    Current.session.select_ledger!(@ledger)
+    redirect_to ledger_dashboard_path(@ledger), status: :see_other
+  end
+
+  def destroy
+    @ledger.soft_delete!
+    redirect_to ledgers_path, notice: "Ledger was successfully deleted.", status: :see_other
+  end
+
+  private
+    def set_ledger
+      @ledger = Current.character.led_ledgers.active.find(params.expect(:id))
+    end
+
+    def ledger_params
+      params.expect(ledger: [ :name, :description ])
+    end
+end

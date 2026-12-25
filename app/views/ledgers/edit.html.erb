@@ -1,0 +1,33 @@
+<% content_for :title, "Ledger settings — #{@ledger.name} — Nami" %>
+
+<div class="mx-auto max-w-2xl space-y-6">
+  <div class="flex items-center justify-between gap-4">
+    <div class="space-y-1">
+      <h1 class="text-2xl font-semibold tracking-tight text-foreground">Ledger settings</h1>
+      <p class="text-sm text-muted-foreground">Update the name or description for <%= @ledger.name %>.</p>
+    </div>
+
+    <%= link_to "Back to ledgers",
+      ledgers_path,
+      class: "text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus:outline-none focus:ring-2 focus:ring-ring rounded-sm" %>
+  </div>
+
+  <div class="rounded-xl border border-border bg-card p-6 text-card-foreground shadow-xs">
+    <%= render "form", ledger: @ledger %>
+  </div>
+
+  <div class="rounded-xl border border-destructive/30 bg-card p-6 text-card-foreground shadow-xs">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div class="space-y-1">
+        <h2 class="text-base font-semibold text-foreground">Delete ledger</h2>
+        <p class="text-sm text-muted-foreground">Permanently delete this ledger. This action cannot be undone.</p>
+      </div>
+
+      <%= button_to "Delete ledger",
+        ledger_path(@ledger),
+        method: :delete,
+        class: "shrink-0 rounded-md bg-destructive px-4 py-2 text-sm font-medium text-destructive-foreground transition-colors hover:bg-destructive/90 focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer",
+        data: { turbo_confirm: "Delete \"#{@ledger.name}\"? This cannot be undone." } %>
+    </div>
+  </div>
+</div>

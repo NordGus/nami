@@ -1,0 +1,37 @@
+<%= form_with(model: ledger, class: "space-y-6") do |form| %>
+  <% if ledger.errors.any? %>
+    <div id="error_explanation" role="alert" class="rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+      <h2 class="font-medium"><%= pluralize(ledger.errors.count, "error") %> prohibited this ledger from being saved:</h2>
+      <ul class="mt-2 list-disc space-y-1 pl-5">
+        <% ledger.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="space-y-1.5">
+    <%= form.label :name, class: "block text-sm font-medium text-foreground" %>
+    <%= form.text_field :name,
+      required: true,
+      autofocus: true,
+      placeholder: "e.g. Personal Finances",
+      class: [
+        "block w-full rounded-md border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring",
+        ledger.errors[:name].any? ? "border-destructive" : "border-input"
+      ] %>
+  </div>
+
+  <div class="space-y-1.5">
+    <%= form.label :description, "Description (optional)", class: "block text-sm font-medium text-foreground" %>
+    <%= form.rich_text_area :description, placeholder: "Notes about this ledger..." %>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-3 pt-2">
+    <%= form.submit class: "rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card cursor-pointer" %>
+
+    <%= link_to "Cancel",
+      ledgers_path,
+      class: "rounded-md border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring" %>
+  </div>
+<% end %>

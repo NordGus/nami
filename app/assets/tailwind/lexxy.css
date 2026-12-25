@@ -1,0 +1,91 @@
+/*
+ * Lexxy rich-text editor & content theme bridge.
+ *
+ * Maps Lexxy's CSS custom properties onto Nami's system-synced semantic tokens
+ * (app/assets/tailwind/theme.css) and light-dark() oklch pairs so both
+ * <lexxy-editor> and rendered .lexxy-content follow the OS color scheme.
+ *
+ * Requires stylesheet_link_tag "lexxy" to load before :app so these unlayered
+ * :root declarations override lexxy-variables.css while Lexxy's unlayered
+ * editor/content rules still take precedence over Tailwind's @layer base.
+ */
+:root {
+  /* Neutral ink & surfaces */
+  --lexxy-color-ink: var(--foreground);
+  --lexxy-color-ink-medium: var(--muted-foreground);
+  --lexxy-color-ink-light: color-mix(in oklch, var(--muted-foreground) 70%, var(--background));
+  --lexxy-color-ink-lighter: var(--border);
+  --lexxy-color-ink-lightest: var(--muted);
+  --lexxy-color-ink-inverted: var(--background);
+
+  --lexxy-color-canvas: var(--background);
+  --lexxy-color-text: var(--foreground);
+  --lexxy-color-text-subtle: var(--muted-foreground);
+  --lexxy-color-code-bg: var(--muted);
+
+  /* Accents & selection */
+  --lexxy-color-accent-dark: var(--info);
+  --lexxy-color-accent-medium: light-dark(oklch(0.68 0.17 258), oklch(0.62 0.15 258));
+  --lexxy-color-accent-light: color-mix(in oklch, var(--info) 24%, var(--background));
+  --lexxy-color-accent-lightest: color-mix(in oklch, var(--info) 14%, var(--background));
+
+  --lexxy-color-link: var(--lexxy-color-accent-dark);
+  --lexxy-color-selected: var(--lexxy-color-accent-lightest);
+  --lexxy-color-selected-hover: var(--lexxy-color-accent-light);
+  --lexxy-color-selected-dark: var(--info);
+  --lexxy-color-selected-50: color-mix(in oklch, var(--info) 50%, transparent);
+
+  /* Semantic attachment & status colors */
+  --lexxy-color-red: var(--destructive);
+  --lexxy-color-green: var(--success);
+  --lexxy-color-blue: var(--info);
+  --lexxy-color-purple: light-dark(oklch(0.55 0.2 305), oklch(0.72 0.17 305));
+
+  /* Code syntax highlighting */
+  --lexxy-color-code-token-att: light-dark(oklch(0.54 0.2 22), oklch(0.73 0.17 22));
+  --lexxy-color-code-token-comment: var(--muted-foreground);
+  --lexxy-color-code-token-function: light-dark(oklch(0.49 0.2 295), oklch(0.76 0.16 295));
+  --lexxy-color-code-token-operator: light-dark(oklch(0.54 0.2 22), oklch(0.73 0.17 22));
+  --lexxy-color-code-token-property: light-dark(oklch(0.48 0.18 255), oklch(0.75 0.15 245));
+  --lexxy-color-code-token-punctuation: var(--foreground);
+  --lexxy-color-code-token-selector: light-dark(oklch(0.51 0.16 145), oklch(0.75 0.16 145));
+  --lexxy-color-code-token-variable: light-dark(oklch(0.58 0.18 45), oklch(0.77 0.15 55));
+
+  /* Text color highlights */
+  --highlight-1: light-dark(oklch(0.56 0.12 95), oklch(0.84 0.13 95));
+  --highlight-2: light-dark(oklch(0.57 0.16 55), oklch(0.8 0.15 60));
+  --highlight-3: light-dark(oklch(0.55 0.22 27), oklch(0.74 0.18 24));
+  --highlight-4: light-dark(oklch(0.56 0.22 335), oklch(0.78 0.17 335));
+  --highlight-5: light-dark(oklch(0.52 0.24 295), oklch(0.76 0.17 295));
+  --highlight-6: light-dark(oklch(0.5 0.17 250), oklch(0.75 0.15 250));
+  --highlight-7: light-dark(oklch(0.52 0.17 145), oklch(0.76 0.16 145));
+  --highlight-8: light-dark(oklch(0.49 0.12 50), oklch(0.74 0.11 55));
+  --highlight-9: var(--muted-foreground);
+
+  --highlight-bg-1: light-dark(oklch(0.9 0.16 100 / 35%), oklch(0.78 0.15 95 / 28%));
+  --highlight-bg-2: light-dark(oklch(0.83 0.14 65 / 35%), oklch(0.72 0.14 55 / 28%));
+  --highlight-bg-3: light-dark(oklch(0.75 0.17 25 / 30%), oklch(0.66 0.17 25 / 30%));
+  --highlight-bg-4: light-dark(oklch(0.8 0.17 335 / 30%), oklch(0.7 0.16 335 / 30%));
+  --highlight-bg-5: light-dark(oklch(0.78 0.16 295 / 30%), oklch(0.68 0.16 295 / 30%));
+  --highlight-bg-6: light-dark(oklch(0.81 0.14 245 / 30%), oklch(0.7 0.14 245 / 30%));
+  --highlight-bg-7: light-dark(oklch(0.86 0.16 145 / 30%), oklch(0.7 0.15 145 / 28%));
+  --highlight-bg-8: light-dark(oklch(0.77 0.09 55 / 30%), oklch(0.64 0.09 55 / 30%));
+  --highlight-bg-9: light-dark(oklch(0.82 0 0 / 35%), oklch(0.65 0 0 / 28%));
+
+  /* Tables */
+  --lexxy-color-table-header-bg: var(--muted);
+  --lexxy-color-table-cell-border: var(--border);
+  --lexxy-color-table-cell-selected: var(--lexxy-color-selected);
+  --lexxy-color-table-cell-selected-border: var(--lexxy-color-selected-dark);
+  --lexxy-color-table-cell-selected-bg: var(--lexxy-color-accent-lightest);
+  --lexxy-color-table-cell-add: var(--lexxy-color-selected-50);
+  --lexxy-color-table-cell-toggle: var(--lexxy-color-accent-lightest);
+  --lexxy-color-table-cell-remove: color-mix(in oklch, var(--destructive) 14%, transparent);
+
+  /* Typography, geometry & elevation */
+  --lexxy-font-base: var(--font-sans);
+  --lexxy-font-mono: var(--font-mono);
+  --lexxy-focus-ring-color: var(--ring);
+  --lexxy-radius: var(--radius-md);
+  --lexxy-shadow: light-dark(0 2px 8px oklch(0 0 0 / 10%), 0 4px 16px oklch(0 0 0 / 45%));
+}

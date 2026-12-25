@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+dungeon_master:
+  key: dungeon_master
+  last_used_at: <%= 1.hour.ago %>
+  holder: dungeon_master
+
+adventurer:
+  key: adventurer
+  last_used_at: <%= 1.hour.ago %>
+  holder: adventurer

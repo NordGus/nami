@@ -17,8 +17,8 @@ full-stack application with the following requirements:
   - Modern JavaScript and CSS standards that are supported by Chromium-based browsers.
   - Easy to deploy using Kamal and Containers.
 - Flexible Authentication model.
-  - Implementing first a magic-link authentication model
-  - Adding a password to work as the user's sudo password.
+  - Implementing first a Password + authenticator app OTP (TOTP) authentication model.
+  - Using the human Character's current password (and fresh TOTP for credential changes) for per-action sudo confirmation.
   - Easily extendable to include OAuth from different providers and Passkeys.
 - Simple Authorization model.
   - Modeled using a two-tier scope in a single shared database, separating global application scope from ledger-specific
@@ -67,14 +67,11 @@ full-stack application with the following requirements:
     - Notifications.
     - UI refresh.
   - Email notifications will be implemented using the application administrator's own Gmail.
-    - This makes the email notifications central for notifications, summaries, etc.
+    - This makes the email notifications central for notifications, summaries, etc., while keeping authentication and account recovery completely independent of SMTP availability.
     - This opens the use of the user's email as an avenue for agent integration, while leaving the door open for an MCP
     or a CLI.
     - There's needs to be some kind of manual, shipped alongside the application, and/or automated script, via rake,
     and/or a settings view to make this easier to set up.
-      - In case we go for the settings view route, a rake magic-link tasks needs to be setup so the administrator can sign
-      in as themselves if the configuration is missing.
-        - This makes a password login required to work as a kind of sudo password for this action to take place.
 
 > [!note]
 > This repository is also going to work as a test bed for making my own skills and customizing my harness setup, so I'm

@@ -1,0 +1,57 @@
+<% content_for :title, "Ledgers — Nami" %>
+
+<div class="space-y-6">
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="space-y-1">
+      <h1 class="text-2xl font-semibold tracking-tight text-foreground">Ledgers</h1>
+      <p class="text-sm text-muted-foreground">Select a ledger to open or create a new one.</p>
+    </div>
+
+    <%= link_to "New ledger",
+      new_ledger_path,
+      class: "inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background" %>
+  </div>
+
+  <div id="ledgers" class="space-y-3">
+    <% if @ledgers.any? %>
+      <% @ledgers.each do |ledger| %>
+        <div class="flex flex-col justify-between gap-4 rounded-xl border border-border bg-card p-5 text-card-foreground shadow-xs sm:flex-row sm:items-center">
+          <%= render ledger %>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <% if Current.ledger == ledger %>
+              <%= link_to "Open",
+                ledger_dashboard_path(ledger),
+                class: "rounded-md bg-primary px-3.5 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring" %>
+            <% else %>
+              <%= button_to "Select",
+                select_ledger_path(ledger),
+                method: :post,
+                class: "rounded-md bg-primary px-3.5 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer" %>
+            <% end %>
+
+            <%= link_to "Edit",
+              edit_ledger_path(ledger),
+              class: "rounded-md border border-border bg-background px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring" %>
+
+            <%= button_to "Delete",
+              ledger_path(ledger),
+              method: :delete,
+              class: "rounded-md border border-destructive/30 bg-destructive/10 px-3.5 py-2 text-sm font-medium text-destructive transition-colors hover:bg-destructive hover:text-destructive-foreground focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer",
+              data: { turbo_confirm: "Delete \"#{ledger.name}\"? This cannot be undone." } %>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <div class="rounded-xl border border-dashed border-border bg-card/50 px-6 py-12 text-center">
+        <p class="text-sm font-medium text-foreground">No ledgers yet</p>
+        <p class="mt-1 text-sm text-muted-foreground">Create your first ledger to get started.</p>
+        <div class="mt-4">
+          <%= link_to "Create ledger",
+            new_ledger_path,
+            class: "inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
