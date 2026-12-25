@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_051651) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_112630) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -73,6 +73,24 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_051651) do
     t.index ["name", "leader_id"], name: "ledgers_name_uniqueness_constraint", unique: true, where: "deleted_at IS NULL"
   end
 
+  create_table "padlock_invitations", force: :cascade do |t|
+    t.string "key", null: false
+    t.integer "holder_id"
+    t.integer "issuer_id", null: false
+    t.datetime "expires_at", null: false
+    t.datetime "accepted_at"
+    t.datetime "deleted_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["accepted_at"], name: "padlock_invitations_accepted_at_index"
+    t.index ["deleted_at"], name: "padlock_invitations_deleted_at_index"
+    t.index ["expires_at"], name: "padlock_invitations_expires_at_index"
+    t.index ["holder_id"], name: "index_padlock_invitations_on_holder_id"
+    t.index ["holder_id"], name: "padlock_invitations_holder_uniqueness_contraint", unique: true, where: "holder_id IS NOT NULL"
+    t.index ["issuer_id"], name: "index_padlock_invitations_on_issuer_id"
+    t.index ["key"], name: "padlock_invitations_key_uniqueness_constraint", unique: true
+  end
+
   create_table "padlock_passwords", force: :cascade do |t|
     t.integer "holder_id", null: false
     t.integer "replaced_by_id"
@@ -120,6 +138,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_051651) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "characters", "characters", column: "master_id"
   add_foreign_key "ledgers", "characters", column: "leader_id"
+  add_foreign_key "padlock_invitations", "characters", column: "holder_id"
+  add_foreign_key "padlock_invitations", "characters", column: "issuer_id"
   add_foreign_key "padlock_passwords", "characters", column: "holder_id"
   add_foreign_key "padlock_passwords", "padlock_passwords", column: "replaced_by_id"
   add_foreign_key "padlock_usernames", "characters", column: "holder_id"
